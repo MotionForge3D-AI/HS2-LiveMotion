@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS2 LiveMotion &amp; Gimmick Pad v0.3.8 — Official Manual</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --card: #181c24;
+      --card-2: #1f2530;
+      --border: #2c3545;
+      --text: #eef2f7;
+      --muted: #9aa7ba;
+      --cyan: #22b8cf;
+      --pink: #e64980;
+      --green: #2b8a3e;
+      --amber: #e67700;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #102a38 0%, #151923 60%, #2a1424 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 184, 207, 0.16);
+      color: #66d9e8;
+      border: 1px solid rgba(34, 184, 207, 0.45);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .lang-btns button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .lang-btns button.active {
+      background: var(--cyan);
+      color: #061418;
+      border-color: var(--cyan);
+    }
+    h1 { margin: 14px 0 6px; font-size: 2rem; line-height: 1.25; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 1.02rem; }
+    main { padding: 28px 20px 64px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      border-left: 4px solid var(--cyan);
+      padding-left: 12px;
+    }
+    .demo-box {
+      background: #080a0e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .demo-box video, .demo-box img {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .mini-card h3 { margin: 0 0 6px; font-size: 1rem; color: #74c0fc; }
+    code, pre {
+      background: #0b0e13;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: Consolas, "Cascadia Code", monospace;
+    }
+    code { padding: 2px 6px; font-size: 0.9em; color: #ffd43b; }
+    pre { padding: 12px 14px; overflow-x: auto; font-size: 0.88em; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th { color: #66d9e8; }
+    .warn {
+      background: rgba(230, 119, 0, 0.12);
+      border: 1px solid rgba(230, 119, 0, 0.45);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+    .pill-pink {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+    [data-lang="ja"] { display: none; }
+    body.ja [data-lang="en"] { display: none; }
+    body.ja [data-lang="ja"] { display: block; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      header, section, .mini-card { background: #fff !important; border-color: #ccc !important; color: #111 !important; }
+      .lang-btns { display: none; }
+      video { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <span class="badge">HS2 StudioNEOV2 &middot; BepInEx 5.x &middot; v0.3.8</span>
+        <div class="lang-btns">
+          <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+          <button id="btn-ja" onclick="setLang('ja')">日本語</button>
+          <button onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+      <h1>HS2 LiveMotion &amp; Gimmick Pad</h1>
+      <p class="subtitle" data-lang="en">Live keyframe recording, 2-slot vanilla gimmick shortcut pad, and 1-click direct 24/30fps MP4 export.</p>
+      <p class="subtitle" data-lang="ja">ライブ動き録画・純正obj無しギミック2スロット演奏パッド・ワンクリック即 24/30fps MP4 書き出しプラグイン。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- DEMO -->
+    <section>
+      <h2 data-lang="en">Quick Demo</h2>
+      <h2 data-lang="ja">動作デモ（英語字幕付き）</h2>
+      <div class="demo-box">
+        <video controls muted loop playsinline poster="HS2_LiveMotion_Demo.gif">
+          <source src="HS2_LiveMotion_Demo_EN.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section>
+      <h2 data-lang="en">Key Features</h2>
+      <h2 data-lang="ja">主な機能</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3 data-lang="en">1. Live 1-Track Recording</h3>
+          <h3 data-lang="ja">1. ライブ動き録画（1トラック）</h3>
+          <p data-lang="en">Hit <code>● New REC</code>, move any item or character live, and play gimmicks in real time. No tedious manual keyframing.</p>
+          <p data-lang="ja"><code>● 新規REC</code> を押してアイテムやキャラを動かし、ギミックを演奏するだけ。面倒なキーフレーム手打ちは不要です。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-lang="en">2. 2-Slot Gimmick Pad</h3>
+          <h3 data-lang="ja">2. 純正ギミック 2スロット演奏</h3>
+          <p data-lang="en">Attach HS2 vanilla <em>No-Obj</em> gimmicks (Spin, Piston, Bounce, etc.) via <code>X</code> / <code>V</code> hotkeys with Toggle/Hold, Speed, Amplitude, Invert &amp; X/Y/Z axis dragging.</p>
+          <p data-lang="ja">HS2標準の <em>obj無し</em> ギミック（回転・ピストン・バウンド等）を <code>X</code> / <code>V</code> キーへ装填。トグル/押中・速度・幅・反転・軸X/Y/Z連続ドラッグ対応。</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-lang="en">3. Direct 24/30fps MP4 Export</h3>
+          <h3 data-lang="ja">3. ワンクリック即 MP4 書き出し</h3>
+          <p data-lang="en">Streams directly into the bundled <code>ffmpeg.exe</code> to output a clean H.264 MP4 — zero PNG spam, zero manual batch files.</p>
+          <p data-lang="ja">同梱の <code>ffmpeg.exe</code> へ直接パイプし、その場で H.264 MP4 を出力。PNG連番や手動バッチ実行は不要です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section>
+      <h2 data-lang="en">Installation</h2>
+      <h2 data-lang="ja">導入手順</h2>
+      <div data-lang="en">
+        <p>Copy the extracted <code>BepInEx</code> folder into your HoneySelect2 root directory (next to <code>StudioNEOV2.exe</code>):</p>
+        <pre>&lt;HS2&gt;\BepInEx\plugins\HS2_LiveMotion.dll
+&lt;HS2&gt;\BepInEx\plugins\HS2_LiveMotion\ffmpeg.exe</pre>
+        <p><strong>No batch files, no external mod dependencies.</strong> To uninstall, simply remove the DLL and folder above.</p>
+      </div>
+      <div data-lang="ja">
+        <p>解凍した <code>BepInEx</code> フォルダを HoneySelect2 ルートフォルダ（<code>StudioNEOV2.exe</code> と同じ場所）へそのまま重ねてください。</p>
+        <pre>&lt;HS2&gt;\BepInEx\plugins\HS2_LiveMotion.dll
+&lt;HS2&gt;\BepInEx\plugins\HS2_LiveMotion\ffmpeg.exe</pre>
+        <p><strong>バッチ実行ゼロ・外部MOD依存ゼロ。</strong>アンインストール時は上記1ファイルと1フォルダを削除するだけです。</p>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section>
+      <h2 data-lang="en">Quick Start (3 Steps)</h2>
+      <h2 data-lang="ja">かんたん3ステップ</h2>
+      <ol data-lang="en">
+        <li>Select a target object in Workspace and click <strong>+Bind Sel</strong>. The badge turns <span class="pill-pink">OK: Target</span>.</li>
+        <li>Click <strong>+ Equip Gimmick</strong> on Slot [1] (<code>X</code>) or Slot [2] (<code>V</code>) to attach a vanilla no-obj gimmick. Hold &amp; drag <code>X</code> / <code>Y</code> / <code>Z</code> horizontally to steer the gimmick axis cleanly.</li>
+        <li>Click <strong>● New REC</strong>, perform live, stop REC, hide HS2 UI (<code>Space</code>) and close Move Controller, then click <strong>Export 30fps MP4</strong>.</li>
+      </ol>
+      <ol data-lang="ja">
+        <li>ワークスペースで対象を選び <strong>＋選択セット</strong> をクリック。表示枠が <span class="pill-pink">OK: 対象名</span> に変わります。</li>
+        <li>スロット[1]（<code>X</code>）やスロット[2]（<code>V</code>）の <strong>＋ ギミックを装填</strong> で純正 obj無し ギミックを装填。<code>X</code> / <code>Y</code> / <code>Z</code> を押しながら左右ドラッグで軸だけ回転できます。</li>
+        <li><strong>● 新規REC</strong> でライブ録画して停止 → Studio標準UI（<code>Space</code>）と Move Controller を消去 → <strong>30fps MP4書き出し</strong> をクリック！</li>
+      </ol>
+      <div class="warn" data-lang="en">
+        <strong>Tip:</strong> The MP4 exporter records the live viewport directly. LiveMotion hides its own panels automatically, and shows live progress &amp; ETA in the <code>StudioNEOV2</code> window title bar. Press <code>Esc</code> anytime to cancel export.
+      </div>
+      <div class="warn" data-lang="ja">
+        <strong>ヒント：</strong>書き出し中は LiveMotion のパネル自体は自動で隠れ、進捗率と残り時間はウィンドウタイトルバーに表示されます。途中中止は <code>Esc</code> キーです。
+      </div>
+    </section>
+
+    <!-- SHORTCUTS -->
+    <section>
+      <h2 data-lang="en">Shortcuts &amp; Controls</h2>
+      <h2 data-lang="ja">ショートカット一覧</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Key / Action</th>
+            <th data-lang="en">Function</th>
+            <th data-lang="ja">機能</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Ctrl + Shift + M</code></td>
+            <td data-lang="en">Show / Hide LiveMotion UI</td>
+            <td data-lang="ja">LiveMotion UI の表示 / 非表示</td>
+          </tr>
+          <tr>
+            <td><code>X</code> / <code>V</code></td>
+            <td data-lang="en">Drive Gimmick Slot 1 / Slot 2 (rebindable)</td>
+            <td data-lang="ja">ギミック スロット1 / スロット2 駆動（キー変更可）</td>
+          </tr>
+          <tr>
+            <td><code>[X] [Y] [Z]</code> Drag</td>
+            <td data-lang="en">Rotate gimmick axis continuously (keep target pose)</td>
+            <td data-lang="ja">対象の向きを保ったままギミック軸を連続回転</td>
+          </tr>
+          <tr>
+            <td><code>[X] [Y] [Z]</code> Right-Click</td>
+            <td data-lang="en">Step gimmick axis by 45&deg;</td>
+            <td data-lang="ja">ギミック軸を 45&deg; ステップ回転</td>
+          </tr>
+          <tr>
+            <td><code>Esc</code></td>
+            <td data-lang="en">Cancel MP4 export or key rebinding</td>
+            <td data-lang="ja">MP4書き出し途中中止 / キー変更キャンセル</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- LICENSE -->
+    <section>
+      <h2 data-lang="en">Third-Party Notice &amp; License</h2>
+      <h2 data-lang="ja">サードパーティ表記・免責</h2>
+      <p data-lang="en">This release bundles an unmodified official FFmpeg executable (<code>ffmpeg.exe</code>) invoked as a separate process for H.264 MP4 encoding. FFmpeg is licensed under LGPL/GPL — visit <a href="https://ffmpeg.org/" style="color:#66d9e8;">https://ffmpeg.org/</a>.</p>
+      <p data-lang="ja">本リリースには H.264 MP4 エンコード用の公式 FFmpeg バイナリ（未改変）を同梱し、外部プロセスとして呼び出しています。FFmpeg は LGPL/GPL ライセンスです（<a href="https://ffmpeg.org/" style="color:#66d9e8;">https://ffmpeg.org/</a>）。</p>
+    </section>
+  </main>
+
+  <footer>
+    HS2 LiveMotion &amp; Gimmick Pad v0.3.8 &middot; Built for Honey Select 2 StudioNEOV2
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ja', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.documentElement.lang = lang;
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('ja')) setLang('ja');
+  </script>
+</body>
+</html>
