@@ -2,7 +2,7 @@
 
 **MotionForge3D × AI** — Live keyframe recording, 2-slot vanilla gimmick shortcut pad, and 1-click direct **24/30fps MP4** export for **Honey Select 2 StudioNEOV2** (BepInEx 5.x).
 
-![HS2 LiveMotion Demo](demo/HS2_LiveMotion_Demo.gif)
+![HS2 LiveMotion Demo](HS2_LiveMotion_Demo.gif)
 
 ## Official Manual & Download
 - **Interactive JP / EN Manual (GitHub Pages)**: [https://motionforge3d-ai.github.io/HS2-LiveMotion/](https://motionforge3d-ai.github.io/HS2-LiveMotion/)
